@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/ysn/techassist-rag/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ysn/techassist-rag
+configfile: pyproject.toml
+plugins: anyio-4.17.0, langsmith-0.18.4, huggingface_hub-2.9.0, cov-7.1.0
+collecting ... collected 18 items
+
+tests/integration/test_api.py::test_auth_flow PASSED                     [  5%]
+tests/integration/test_api.py::test_history_isolation PASSED             [ 11%]
+tests/integration/test_api.py::test_unauthenticated_query PASSED         [ 16%]
+tests/integration/test_api.py::test_invalid_input PASSED                 [ 22%]
+tests/integration/test_api.py::test_rag_failure PASSED                   [ 27%]
+tests/unit/test_embeddings.py::test_generate_embeddings PASSED           [ 33%]
+tests/unit/test_ingestion.py::test_load_pdf PASSED                       [ 38%]
+tests/unit/test_ingestion.py::test_clean_text PASSED                     [ 44%]
+tests/unit/test_ingestion.py::test_clean_documents PASSED                [ 50%]
+tests/unit/test_ingestion.py::test_split_sentences PASSED                [ 55%]
+tests/unit/test_ingestion.py::test_cosine_similarity PASSED              [ 61%]
+tests/unit/test_ingestion.py::test_semantic_hierarchy PASSED             [ 66%]
+tests/unit/test_pipeline.py::test_answer_question PASSED                 [ 72%]
+tests/unit/test_pipeline.py::test_no_retrieved_documents PASSED          [ 77%]
+tests/unit/test_retriever.py::test_retrieve_parents PASSED               [ 83%]
+tests/unit/test_security.py::test_password_hashing PASSED                [ 88%]
+tests/unit/test_security.py::test_valid_jwt PASSED                       [ 94%]
+tests/unit/test_security.py::test_invalid_jwt PASSED                     [100%]
+
+=============================== warnings summary ===============================
+app/services/rag/ingestion.py:1
+  /home/ysn/techassist-rag/app/services/rag/ingestion.py:1: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.document_loaders import PyPDFLoader
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+app/services/__init__.py               0      0   100%
+app/services/auth_service.py          29      4    86%   31-33, 57
+app/services/query_service.py         32      3    91%   44-46
+app/services/rag/__init__.py           0      0   100%
+app/services/rag/embeddings.py        14      1    93%   9
+app/services/rag/ingestion.py         75     16    79%   106-116, 173-189
+app/services/rag/pipeline.py          25      2    92%   66-67
+app/services/rag/prompts.py            2      0   100%
+app/services/rag/retriever.py         12      0   100%
+app/services/rag/vector_store.py      19      0   100%
+----------------------------------------------------------------
+TOTAL                                208     26    88%
+Coverage HTML written to dir htmlcov
+Required test coverage of 80% reached. Total coverage: 87.50%
+======================== 18 passed, 1 warning in 9.95s =========================
